@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Küçük Bir Oyun ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ffb6d9,#ffd6e7);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+max-width:400px;
+width:90%;
+}
+
+h1{
+color:#ff3f7d;
+}
+
+button{
+padding:15px 30px;
+font-size:22px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+#yes{
+background:#4CAF50;
+color:white;
+}
+
+#no{
+background:#ff4d4d;
+color:white;
+}
+
+#final{
+display:none;
+}
+
+#zeze{
+font-size:65px;
+font-weight:bold;
+color:#ff1493;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.15);
+}
+}
+
+.confetti{
+position:fixed;
+width:12px;
+height:12px;
+top:-20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="card" id="game">
+
+<h1 id="question">Beni seviyor musun? ❤️</h1>
+
+<button id="yes">Evet ❤️</button>
+<button id="no">Hayır 💔</button>
+
+</div>
+
+<div class="card" id="final">
+
+<div id="zeze">ZEZE ❤️</div>
+
+<h2>💐</h2>
+
+<h2>Mükemmelsin.</h2>
+
+<h2>Sana aşığım ❤️</h2>
+
+</div>
+
+<script>
+
+let stage=1;
+let yes=document.getElementById("yes");
+let no=document.getElementById("no");
+let question=document.getElementById("question");
+
+let yesSize=1;
+let noSize=1;
+
+no.onclick=()=>{
+
+yesSize+=0.2;
+noSize-=0.08;
+
+if(noSize<0.25) noSize=0.25;
+
+yes.style.transform=`scale(${yesSize})`;
+no.style.transform=`scale(${noSize})`;
+
+};
+
+yes.onclick=()=>{
+
+if(stage==1){
+
+question.innerHTML="O zaman benimle çıkar mısın? ❤️";
+
+stage=2;
+
+yesSize=1;
+noSize=1;
+
+yes.style.transform="scale(1)";
+no.style.transform="scale(1)";
+
+}
+
+else{
+
+document.getElementById("game").style.display="none";
+document.getElementById("final").style.display="block";
+
+confetti();
+
+}
+
+};
+
+function confetti(){
+
+const colors=["red","yellow","blue","green","pink","purple","orange"];
+
+setInterval(()=>{
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.remove();
+
+},5000);
+
+},120);
+
+}
+
+</script>
+
+</body>
+</html>
